@@ -936,3 +936,67 @@ function drawRobot() {
   ctx.fillRect(cx + 3 + ex, cy - 8 + ey, 5, 6);
   ctx.restore();
 }
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(now - last, 50);   
+  last = now;
+  update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function setSpeed(fast) {
+  stepMs = fast ? 180 : 360;
+  $('btnSpeed').textContent = fast ? '2x' : '1x';
+}
+function setMuted(m) {
+  muted = m;
+  $('btnSound').innerHTML = muted ? '&#128263; Muted' : '&#128266; Sound';
+}
+
+$('btnStart').addEventListener('click', beginFromTitle);
+$('btnHow').addEventListener('click', openHelp);
+$('btnHome').addEventListener('click', goHome);
+document.querySelectorAll('.cmd').forEach(b => b.addEventListener('click', () => addCommand(b.dataset.cmd)));
+$('btnExecute').addEventListener('click', execute);
+$('btnSpeed').addEventListener('click', () => { setSpeed(stepMs === 360); SFX.click(); });
+$('btnUndo').addEventListener('click', undo);
+$('btnClear').addEventListener('click', () => { if (canEdit()) { queue = []; SFX.remove(); renderQueue(); updateHUD(); } });
+$('btnRestart').addEventListener('click', restartLevel);
+$('btnPause').addEventListener('click', togglePause);
+$('btnSound').addEventListener('click', () => { setMuted(!muted); SFX.click(); });
+$('btnHelp').addEventListener('click', () => (helpOpen() ? closeHelp() : openHelp()));
+$('btnHelpClose').addEventListener('click', closeHelp);
+$('helpModal').addEventListener('click', e => { if (e.target === $('helpModal')) closeHelp(); });
+
+document.addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === 'Escape' && helpOpen()) { closeHelp(); return; }
+  if (k === 'h' || k === 'H' || k === '?') { helpOpen() ? closeHelp() : openHelp(); return; }
+  if (helpOpen()) return;
+  if (onTitle()) { if (k === 'Enter') beginFromTitle(); return; }
+  if (k === 'm' || k === 'M') { setMuted(!muted); return; }
+  if (k === 'p' || k === 'P') { togglePause(); return; }
+  if (state !== 'playing') return;
+  const map = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT' };
+  if (map[k]) { e.preventDefault(); addCommand(map[k]); }
+  else if (k === 'Enter') { e.preventDefault(); execute(); }
+  else if (k === 'Backspace') { e.preventDefault(); undo(); }
+});
+
+resetRobot();
+renderQueue();
+updateHUD();
+showTitle();
+requestAnimationFrame(loop);
