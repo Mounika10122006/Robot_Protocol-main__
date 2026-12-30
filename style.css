@@ -48,3 +48,20 @@ body:not(.on-title) #titleScreen { display: none; }
     linear-gradient(90deg, rgba(0, 229, 255, 0.07) 1px, transparent 1px) 0 0 / 60px 60px;
   animation: gridpan 14s linear infinite;
 }
+#titleScreen::after {                        
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.6) 100%);
+  pointer-events: none;
+}
+@keyframes gridpan { to { transform: translate(60px, 60px); } }
+
+.title-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(6px, 1.4vh, 16px);
+  text-align: center;
+  padding: 12px;
+}
+#heroBot { height: min(46vh, 430px); width: auto; max-width: 90vw; overflow: visible; }
+
+}
