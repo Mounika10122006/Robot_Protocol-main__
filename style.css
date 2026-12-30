@@ -179,5 +179,23 @@ canvas {
   font-size: 1rem;
   line-height: 1.35;
 }
+#status.good { border-color: var(--green); color: var(--green); }
+#status.bad { border-color: var(--red); color: #ff8a9f; }
 
+#side { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.panel.program { flex: 1; }
+
+#hud { display: flex; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+.stat {
+  flex: 1 1 110px;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 7px 14px;
+  box-shadow: 0 0 12px rgba(47, 107, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
+.stat .label { display: block; font-size: 0.72rem; color: var(--dim); }
+.stat .value { font-size: 1.6rem; color: var(--cyan); font-weight: bold; text-shadow: 0 0 8px rgba(0, 229, 255, 0.5); }
+.stat .value.idle { color: var(--dim); text-shadow: none; }          /* timer waiting for your first card */
+.stat .value.danger { color: var(--red); text-shadow: 0 0 10px var(--red); animation: blink 0.7s infinite alternate; }
+@keyframes blink { from { opacity: 1; } to { opacity: 0.55; } }
