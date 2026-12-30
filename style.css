@@ -246,4 +246,35 @@ button.warn { border-color: var(--red); color: #ff8a9f; }
 .cmd.loop { color: var(--violet); border-color: var(--violet); grid-column: span 2; flex-direction: row; gap: 12px; padding: 12px 4px; }
 .cmd.loop:hover:not(:disabled) { box-shadow: 0 0 14px var(--violet); }
 .cmd:hover:not(:disabled) { transform: translateY(-2px); }
+
+#queue { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.slot {
+  height: 74px;
+  border: 1px dashed #26407f;
+  border-radius: 10px;
+  background: rgba(10, 19, 48, 0.6);
+}
+.card {
+  position: relative;
+  height: 74px;
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  background: linear-gradient(160deg, #0d2a5c, #08142f);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; color: var(--cyan);
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.12s, opacity 0.2s;
+}
+.card:hover { transform: translateY(-3px); }
+.card.loop { border-color: var(--violet); color: var(--violet); box-shadow: 0 0 8px rgba(192, 75, 255, 0.45); }
+.card.running { background: #00525f; box-shadow: 0 0 22px var(--green); border-color: var(--green); color: var(--green); transform: translateY(-4px) scale(1.06); }
+.card.done { opacity: 0.4; filter: saturate(0.4); }
+
+.card .x, .card .l, .card .r {
+  position: absolute; bottom: 2px; padding: 0 5px; font-size: 0.95rem;
+  line-height: 1.1; border-radius: 4px; border: none; background: transparent; color: var(--dim);
+}
+
 }
