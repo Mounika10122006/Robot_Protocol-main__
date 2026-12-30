@@ -32,3 +32,19 @@ body {
 body.on-title { overflow: hidden; }
 body.on-title #app { display: none; }
 body:not(.on-title) #titleScreen { display: none; }
+
+#titleScreen {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100vh; height: 100dvh;
+  z-index: 40;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, #12307a 0%, #070f2b 55%, #02040d 100%);
+}
+#titleScreen::before {                       
+  content: ""; position: absolute; inset: -60px;
+  background:
+    linear-gradient(rgba(0, 229, 255, 0.07) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(0, 229, 255, 0.07) 1px, transparent 1px) 0 0 / 60px 60px;
+  animation: gridpan 14s linear infinite;
+}
