@@ -345,4 +345,15 @@ table.sum tr.miss td:nth-child(2) { color: #ff8a9f; }
 .modal-box b { color: var(--cyan); }
 .modal-box .close { position: absolute; top: 12px; right: 12px; }
 
+@media (max-width: 980px) {
+  main { grid-template-columns: 1fr; }
+  #board, #status { width: 100%; }
+  h1 { font-size: 1.5rem; letter-spacing: 3px; }
+}
+@media (max-height: 640px) {
+  #heroBot { height: 38vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+} 
 }
