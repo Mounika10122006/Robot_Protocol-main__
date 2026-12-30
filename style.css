@@ -17,3 +17,18 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .hidden { display: none !important; }
+
+html, body { margin: 0; width: 100%; }
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(circle at 20% 0%, #0b1c4d 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: "Bahnschrift", "Segoe UI", "Trebuchet MS", Tahoma, sans-serif;
+}
+
+body.on-title { overflow: hidden; }
+body.on-title #app { display: none; }
+body:not(.on-title) #titleScreen { display: none; }
