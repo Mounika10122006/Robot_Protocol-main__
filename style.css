@@ -339,5 +339,21 @@ table.sum tr.miss td:nth-child(2) { color: #ff8a9f; }
   padding: 22px 24px;
   box-shadow: 0 0 40px rgba(0, 229, 255, 0.5);
 }
+.modal-box h2 { margin: 0 0 12px; color: var(--cyan); letter-spacing: 2px; }
+.modal-box ul { margin: 0; padding-left: 20px; line-height: 1.55; font-size: 0.95rem; color: var(--text); }
+.modal-box li { margin-bottom: 6px; }
+.modal-box b { color: var(--cyan); }
+.modal-box .close { position: absolute; top: 12px; right: 12px; }
 
+@media (max-width: 980px) {
+  main { grid-template-columns: 1fr; }
+  #board, #status { width: 100%; }
+  h1 { font-size: 1.5rem; letter-spacing: 3px; }
+}
+@media (max-height: 640px) {
+  #heroBot { height: 38vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+} 
 }
